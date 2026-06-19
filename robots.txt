@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gunrookie.github.io/web-main-mahjong-com/sitemap.xml

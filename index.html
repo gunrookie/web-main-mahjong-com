@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>麻将胡了 — 快速识别与入门</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+      background: #f4f1ea;
+      color: #2a2a2a;
+      line-height: 1.6;
+    }
+
+    /* 深色头图 */
+    .hero {
+      background: linear-gradient(145deg, #1e2b2e 0%, #2f3d40 100%);
+      padding: 80px 24px 64px;
+      text-align: center;
+      color: #e9e1d3;
+      border-bottom: 1px solid #4a5b5e;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #c7a86a;
+      opacity: 0.3;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      margin-bottom: 16px;
+      color: #f0e7d6;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 640px;
+      margin: 0 auto;
+      color: #c9bfaf;
+      font-weight: 300;
+    }
+
+    /* 浅色正文区 */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px 32px;
+      background: #fcfaf5;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+    }
+
+    /* 杂志风格卡片区域 */
+    .feature-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin: 40px 0 32px;
+    }
+
+    .feature-card {
+      flex: 1 1 260px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 0 0 1px #e8e2d6;
+      transition: box-shadow 0.2s;
+    }
+
+    .feature-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07), 0 0 0 1px #c7b89a;
+    }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      color: #2f3d40;
+      margin-bottom: 12px;
+      border-left: 3px solid #c7a86a;
+      padding-left: 12px;
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: #4a4a4a;
+    }
+
+    /* 三段自然介绍 */
+    .section-block {
+      margin: 36px 0;
+    }
+
+    .section-block h2 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #2f3d40;
+      margin-bottom: 16px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e0d9cc;
+    }
+
+    .section-block p {
+      margin-bottom: 1.1rem;
+      font-size: 1rem;
+      color: #3d3d3d;
+    }
+
+    /* 强调色链接 */
+    a {
+      color: #9b7c4e;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s, border-bottom 0.15s;
+      border-bottom: 1px solid transparent;
+    }
+
+    a:hover {
+      color: #7b5f38;
+      border-bottom: 1px solid #c7a86a;
+    }
+
+    /* FAQ 摘要 */
+    .faq-mini {
+      background: #f6f2ea;
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 32px 0 24px;
+    }
+
+    .faq-mini h3 {
+      font-size: 1.1rem;
+      color: #2f3d40;
+      margin-bottom: 12px;
+    }
+
+    .faq-mini p {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .faq-mini strong {
+      color: #3d3d3d;
+    }
+
+    /* 页尾 */
+    .site-footer {
+      background: #f4f1ea;
+      border-top: 1px solid #e0d9cc;
+      padding: 32px 24px 40px;
+      text-align: center;
+      color: #5a5a5a;
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      max-width: 600px;
+      margin: 0 auto 6px;
+    }
+
+    .site-footer .footer-link {
+      margin-top: 12px;
+      font-size: 1rem;
+    }
+
+    /* 响应式 */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero {
+        padding: 56px 20px 48px;
+      }
+      .container {
+        padding: 28px 16px 20px;
+      }
+      .feature-grid {
+        gap: 20px;
+      }
+      .feature-card {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 深色头图 -->
+  <header class="hero">
+    <h1>麻将胡了</h1>
+    <p>一眼识别网站用途，快速进入你真正关心的内容</p>
+  </header>
+
+  <!-- 正文区：浅色背景，杂志式卡片 + 三段介绍 + FAQ 摘要 -->
+  <main class="container">
+
+    <!-- 背景说明（一段） -->
+    <div class="section-block">
+      <h2>这个网站是做什么的？</h2>
+      <p>
+        打开一个陌生网站，最直接的需求就是：弄清楚它能提供什么。如果你恰好对麻将感兴趣，或者只是想快速确认“麻将胡了”这个名称对应的服务，那么你找对了地方。这里不是花哨的演示页，而是为你整理好的信息起点。
+      </p>
+      <p>
+        整个网站围绕麻将游戏体验展开，从规则科普到场景模拟，再到社区互动，每一个板块都尽量贴近实际玩家的需求。无论你是刚开始接触麻将的新手，还是已经熟悉各种牌型的老玩家，都能在这里找到对自己有用的内容。
+      </p>
+    </div>
+
+    <!-- 特点与场景（卡片式） -->
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>快速识别用途</h3>
+        <p>首页直接展示核心方向：麻将玩法、技巧分享、常见牌型解析。不需要翻找菜单，一眼就知道网站是否对路。</p>
+      </div>
+      <div class="feature-card">
+        <h3>生活化的切入点</h3>
+        <p>从玩家最常遇到的疑问出发，比如“我这个牌型算胡吗？”“搭子怎么拆更合理？”——内容直击日常对局痛点。</p>
+      </div>
+      <div class="feature-card">
+        <h3>轻量但完整</h3>
+        <p>不堆砌术语，不用复杂的架构。每一段介绍都尽量让新用户感到友好，同时保留老玩家需要的深度。</p>
+      </div>
+    </div>
+
+    <!-- 三段自然介绍（第二段、第三段） -->
+    <div class="section-block">
+      <h2>常见场景：用户会在这里看到什么？</h2>
+      <p>
+        很多第一次来的朋友会问：这里是不是介绍麻将胡了规则的地方？没错，这确实是核心方向之一。网站从基础牌型开始，逐步延伸到听牌判断、番种计算、特殊玩法等。但更重要的是，所有的内容都力求符合实际对局逻辑，而不是照搬教科书。
+      </p>
+      <p>
+        举个例子：当你拿到一手牌，不知道该怎么拆搭时，网站会提供几种常见的拆解思路，并结合牌池里的出牌情况给出建议。这种贴近真实环境的内容，比单纯背公式有用得多。
+      </p>
+      <p>
+        另外，网站也注意区分不同地方的麻将规则差异。如果你习惯打四川麻将或者广东麻将，都能找到对应的专项说明，避免因为规则混淆而影响体验。
+      </p>
+    </div>
+
+    <div class="section-block">
+      <h2>为什么选择从“识别用途”切入？</h2>
+      <p>
+        因为用户的时间很宝贵。与其花五分钟翻阅一堆无关信息，不如在十秒内确认“这个网站是不是我要找的”。所以整个首页的设计都围绕“快速定位”来展开：标题直接点明品牌，卡片提炼核心特色，段落保持克制但信息量充足。
+      </p>
+      <p>
+        如果你觉得方向符合预期，可以直接通过下方的链接进入 <a href="https://web-main-mahjong.com">麻将胡了</a> 了解更多内容。那里有更完整的牌型库、经典对局复盘以及玩家交流区，全部围绕麻将本身展开。
+      </p>
+    </div>
+
+    <!-- FAQ 摘要（融入提示） -->
+    <div class="faq-mini">
+      <h3>常见疑问速览</h3>
+      <p><strong>问：</strong> 网站需要注册才能看内容吗？<br><strong>答：</strong> 大部分介绍和规则说明公开可看，部分互动功能可能需要简单注册。</p>
+      <p><strong>问：</strong> 内容针对哪种麻将？<br><strong>答：</strong> 以国标麻将为基础，同时覆盖川麻、广东麻将等流行玩法，每种都有标注。</p>
+      <p><strong>问：</strong> 里面的技巧适合新手吗？<br><strong>答：</strong> 是的，从最基础的牌型识别到进阶防守思路，分难度层级整理，新手可以先从入门篇看起。</p>
+    </div>
+
+    <!-- 页尾访问提示 -->
+    <footer class="site-footer">
+      <p>如果你正在寻找一个清晰、实用的麻将信息站点，可以直接访问 <a href="https://web-main-mahjong.com">麻将胡了</a> — 那里有更多精心整理的内容等你去发现。</p>
+      <p class="footer-link" style="margin-top: 14px; font-size: 0.85rem; color: #7a7a7a;">—— 杂志专题 · 快速识别版 ——</p>
+    </footer>
+
+  </main>
+
+  <!-- 页尾封闭（已在上方包含） -->
+</body>
+</html>
